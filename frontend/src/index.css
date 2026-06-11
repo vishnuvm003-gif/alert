@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --sidebar-bg: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-muted: 215 16% 47%;
+    --sidebar-accent: 221 83% 53%;
+    --sidebar-hover: 222 47% 15%;
+
+    /* Alert colors */
+    --alert-attention: 45 93% 47%;
+    --alert-attention-bg: 45 93% 94%;
+    --alert-emergency: 25 95% 53%;
+    --alert-emergency-bg: 25 95% 94%;
+    --alert-critical: 0 84% 60%;
+    --alert-critical-bg: 0 84% 94%;
+
+    /* Success */
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 212 27% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .sidebar {
+    @apply bg-sidebar text-sidebar-foreground;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+    @apply text-sidebar-muted hover:text-sidebar-foreground hover:bg-sidebar-hover;
+  }
+
+  .sidebar-link-active {
+    @apply bg-sidebar-accent text-white;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl border border-border shadow-sm;
+  }
+
+  .table-row-attention {
+    @apply bg-alert-attention-bg border-l-4 border-l-alert-attention;
+  }
+
+  .table-row-emergency {
+    @apply bg-alert-emergency-bg border-l-4 border-l-alert-emergency;
+  }
+
+  .table-row-critical {
+    @apply bg-alert-critical-bg border-l-4 border-l-alert-critical;
+  }
+
+  .badge-attention {
+    @apply bg-alert-attention text-white px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-emergency {
+    @apply bg-alert-emergency text-white px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-critical {
+    @apply bg-alert-critical text-white px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 rounded-lg border border-input bg-background text-foreground;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+    @apply placeholder:text-muted-foreground transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium;
+    @apply hover:opacity-90 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary text-secondary-foreground rounded-lg font-medium;
+    @apply hover:bg-secondary/80 transition-all duration-200;
+  }
+
+  .btn-destructive {
+    @apply px-4 py-2 bg-destructive text-destructive-foreground rounded-lg font-medium;
+    @apply hover:opacity-90 transition-all duration-200;
+  }
+
+  .btn-success {
+    @apply px-4 py-2 bg-success text-success-foreground rounded-lg font-medium;
+    @apply hover:opacity-90 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .bg-sidebar {
+    background-color: hsl(var(--sidebar-bg));
+  }
+
+  .text-sidebar-foreground {
+    color: hsl(var(--sidebar-foreground));
+  }
+
+  .text-sidebar-muted {
+    color: hsl(var(--sidebar-muted));
+  }
+
+  .bg-sidebar-hover {
+    background-color: hsl(var(--sidebar-hover));
+  }
+
+  .bg-sidebar-accent {
+    background-color: hsl(var(--sidebar-accent));
+  }
+
+  .bg-alert-attention {
+    background-color: hsl(var(--alert-attention));
+  }
+
+  .bg-alert-attention-bg {
+    background-color: hsl(var(--alert-attention-bg));
+  }
+
+  .border-l-alert-attention {
+    border-left-color: hsl(var(--alert-attention));
+  }
+
+  .bg-alert-emergency {
+    background-color: hsl(var(--alert-emergency));
+  }
+
+  .bg-alert-emergency-bg {
+    background-color: hsl(var(--alert-emergency-bg));
+  }
+
+  .border-l-alert-emergency {
+    border-left-color: hsl(var(--alert-emergency));
+  }
+
+  .bg-alert-critical {
+    background-color: hsl(var(--alert-critical));
+  }
+
+  .bg-alert-critical-bg {
+    background-color: hsl(var(--alert-critical-bg));
+  }
+
+  .border-l-alert-critical {
+    border-left-color: hsl(var(--alert-critical));
+  }
+
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+
+  .text-success-foreground {
+    color: hsl(var(--success-foreground));
+  }
+}
